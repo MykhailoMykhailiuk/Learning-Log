@@ -144,7 +144,7 @@ from platformshconfig import Config
 
 config = Config()
 if config.is_valid_platform():
-    ALLOWED_HOSTS.append('.platform.site')
+    ALLOWED_HOSTS.append('.platformsh.site')
 
     if config.appDir:
         STATIC_ROOT = Path(config.appDir) / 'static'
