@@ -25,22 +25,27 @@
             <div class="d-flex justify-content-between align-items-center">
                 <!-- Left -->
                 <div>
-                    <h4>
+                    <h4 class="mb-0">
                         {{ entry.date_added|date:'M d, Y H:i' }}
                     </h4>
                 </div>
 
-                <!-- Right -->
                 <div class="d-flex gap-2">
-                    <button class="btn">
-                        <a href="{% url 'learning_logs:edit_entry' entry.id %}">
-                            <i class="bi bi-pencil-square"></i>
-                        </a>
-                    </button>
-                    <form action="{% url 'learning_logs:delete_entry' entry.id %}" method="post">
+                    <a class="btn btn-outline-secondary btn-sm"
+                        href="{% url 'learning_logs:edit_entry' entry.id %}"
+                        aria-label="Edit entry"
+                        title="Edit entry">
+                        <i class="bi bi-pencil-square" aria-hidden="true"></i>
+                    </a>
+                    <form action="{% url 'learning_logs:delete_entry' entry.id %}"
+                        method="post"
+                        class="mb-0">
                         {% csrf_token %}
-                        <button class="btn" type="submit">
-                            <i class="bi bi-trash3"></i>
+                        <button class="btn btn-outline-secondary btn-sm"
+                            type="submit"
+                            aria-label="Delete entry"
+                            title="Delete entry">
+                            <i class="bi bi-trash3" aria-hidden="true"></i>
                         </button>
                     </form>
                 </div>
