@@ -106,3 +106,18 @@ def delete_topic(request, topic_id):
 
     context = {'topic': topic}
     return render(request, 'learning_logs/delete_topic.html', context)
+
+@login_required
+def delete_entry(request, entry_id):
+    '''Delete an entry.'''
+
+    entry = Entry.objects.get(id=entry_id)
+    topic = entry.topic
+    check_topic_owner(topic.owner, request.user)
+
+    if request.method == "POST":
+        entry.delete()
+        return redirect('learning_logs:topic', topic_id=topic.id)
+
+    context = {'entry': entry, 'topic': topic}
+    return render(request, 'learning_logs/delete_entry.html', context)
