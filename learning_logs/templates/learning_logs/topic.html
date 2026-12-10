@@ -2,6 +2,10 @@
 
 {% block page_header %}
     <h1>{{ topic.text }}</h1>
+    <form action="{% url 'learning_logs:delete_topic' topic.id %}" method="post" style="display: inline;">
+        {% csrf_token %}
+        <button class="btn btn-secondary" type="submit">Delete Topic</button>
+    </form>
 {% endblock page_header %}
 
 {% block content %}

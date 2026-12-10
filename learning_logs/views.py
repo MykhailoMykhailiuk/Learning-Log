@@ -92,3 +92,17 @@ def edit_entry(request, entry_id):
 def check_topic_owner(topic_owner, current_user):
     if topic_owner != current_user:
         raise Http404
+
+@login_required
+def delete_topic(request, topic_id):
+    '''Delete a topic.'''
+
+    topic = Topic.objects.get(id=topic_id)
+    check_topic_owner(topic.owner, request.user)
+
+    if request.method == "POST":
+        topic.delete()
+        return redirect('learning_logs:topics')
+
+    context = {'topic': topic}
+    return render(request, 'learning_logs/delete_topic.html', context)
