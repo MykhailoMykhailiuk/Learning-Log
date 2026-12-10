@@ -21,21 +21,31 @@
 {% for entry in entries %}
     <div class="card mb-3">
         <!-- Card header with timestamp and edit link -->
-        <div class="d-flex justify-content-between align-items-center">
-            <h4 class="card-header">
-                {{ entry.date_added|date:'M d, Y H:i' }}
-            </h4>
-             <a type="button"
-                class="btn btn-link theme-secondary"
-                href="{% url 'learning_logs:edit_entry' entry.id %}">
-                edit entry
-            </a>
-            <form action="{% url 'learning_logs:delete_entry' entry.id %}
-                method="post"
-                class="mb-0">
-                {% csrf_token %}
-                <button class="btn btn-secondary" type="submit">delete entry</button>
-            </form>
+        <div class="card-header">
+            <div class="d-flex justify-content-between align-items-center">
+                <!-- Left -->
+                <div>
+                    <small class="text-muted">
+                        {{ entry.date_added|date:'M d, Y H:i' }}
+                    </small>
+                </div>
+
+                <!-- Right -->
+                <div class="d-flex gap-2">
+                    <a type="button"
+                        class="btn btn-link theme-secondary "
+                        href="{% url 'learning_logs:edit_entry' entry.id %}">
+                        <i class="bi bi-pencil-square"></i>
+                    </a>
+                    <form action="{% url 'learning_logs:delete_entry' entry.id %}
+                        method="post">
+                        {% csrf_token %}
+                        <button class="btn btn-secondary" type="submit">
+                            <i class="bi bi-trash3"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
         </div>
         <!-- Card body with entry text -->
         <div class="card-body">{{ entry.text|linebreaks }}</div>
