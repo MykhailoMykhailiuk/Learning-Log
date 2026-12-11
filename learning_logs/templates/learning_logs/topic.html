@@ -20,7 +20,12 @@
 
 {% block content %}
 <p>
-    <a href="{% url 'learning_logs:new_entry' topic.id %}">Add new entry</a>
+    <a class="btn btn-outline-secondary btn-sm"
+        href="{% url 'learning_logs:new_entry' topic.id %}"
+        aria-label="Add new entry"
+        title="Add new entry">
+        &plus; Add new entry
+    </a>
 </p>
 
 {% for entry in entries %}

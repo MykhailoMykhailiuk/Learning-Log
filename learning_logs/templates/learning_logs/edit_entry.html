@@ -11,10 +11,17 @@
     <a href="{% url 'learning_logs:topic' topic.id %}">Topic: {{ topic }}</a>
 </h5>
 
-<form action="{% url 'learning_logs:edit_entry' entry.id %}" method="post">
-    {% csrf_token %}
-    {% bootstrap_form form %}
-    {% bootstrap_button button_type='submit' content='Edit' %}
-</form>
+<div class="card p-3 mb-3">
+    <form action="{% url 'learning_logs:edit_entry' entry.id %}" method="post">
+        {% csrf_token %}
+        {% bootstrap_form form %}
+    </form>
+    <button type="submit" class="btn btn-outline-secondary btn-sm"
+        form="entry_form"
+        aria-label="Confirm changes"
+        title="Confirm changes">
+        Confirm changes
+    </button>
+</div>
 
 {% endblock content %}
