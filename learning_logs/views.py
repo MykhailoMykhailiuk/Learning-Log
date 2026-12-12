@@ -104,8 +104,7 @@ def delete_topic(request, topic_id):
         topic.delete()
         return redirect('learning_logs:topics')
 
-    context = {'topic': topic}
-    return render(request, 'learning_logs/delete_topic.html', context)
+    return redirect('learning_logs:topics')
 
 @login_required
 def delete_entry(request, entry_id):

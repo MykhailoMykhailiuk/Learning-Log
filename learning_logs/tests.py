@@ -38,7 +38,7 @@ class EntryModelTests(TestCase):
 
     def setUp(self):
 
-        self.text = f'Django is a Python framework that makes it easier to create web sites using Python.' 
+        self.text = 'Django is a Python framework that makes it easier to create web sites using Python.' 
         
         self.user = User.objects.create_user(
             username='test_user',
@@ -90,14 +90,35 @@ class ViewTests(TestCase):
         )
 
         self.user2 = User.objects.create_user(
-                    username='test_user2',
-                    password='test_user2_pass'
+            username='test_user2',
+            password='test_user2_pass'
         )
 
         self.topic = Topic.objects.create(
-                    text='Django',
-                    owner=self.user1
+            text='Django',
+            owner=self.user1
         )
+
+        self.entry = Entry.objects.create(
+            text='Django is a Python framework that makes it easier to create web sites using Python.',
+            topic=self.topic
+        )
+
+    def test_user_can_create_topic(self):
+        '''Test that user can create a topic.'''
+
+        self.client.force_login(self.user1)
+
+        url = reverse(
+            'learning_logs:new_topic',
+        )
+
+        response = self.client.post(url, {
+                'text': 'Python',
+            })
+
+        self.assertRedirects(response, reverse('learning_logs:topics'))
+        self.assertTrue(Topic.objects.filter(text='Python', owner=self.user1).exists())
 
     def test_user_cannot_access_another_users_topic(self):
         '''Test that a user can't get access to the other users topics.'''
@@ -126,3 +147,83 @@ class ViewTests(TestCase):
         response = self.client.get(url)
 
         self.assertEqual(response.status_code, 200)
+
+    def test_user_can_delete_own_topic(self):
+        '''Test that a user can delete their own topic.'''
+
+        self.client.force_login(self.user1)
+
+        url = reverse(
+            'learning_logs:delete_topic',
+            args=[self.topic.id]
+        )
+
+        response = self.client.post(url)
+
+        self.assertRedirects(response, reverse('learning_logs:topics'))
+        self.assertFalse(Topic.objects.filter(id=self.topic.id).exists())
+
+    def test_user_cannot_delete_other_users_topic(self):
+        '''Test that a user can't delete another user's topic.'''
+
+        self.client.force_login(self.user2)
+
+        url = reverse(
+            'learning_logs:delete_topic',
+            args=[self.topic.id]
+        )
+
+        response = self.client.post(url)
+
+        self.assertEqual(response.status_code, 404)
+        self.assertTrue(Topic.objects.filter(id=self.topic.id).exists())
+
+    def test_user_can_create_entry(self):
+        '''Test that user can create an entry.'''
+        self.client.force_login(self.user1)
+
+        url = reverse(
+            'learning_logs:new_entry',
+            args=[self.topic.id]
+        )
+
+        response = self.client.post(url, {
+            'text': 'I am learning how to test Django applications.'
+        })
+
+        self.assertRedirects(response, reverse('learning_logs:topic', args=[self.topic.id]))
+        self.assertTrue(Entry.objects.filter(
+            topic=self.topic,
+            text='I am learning how to test Django applications.'
+        ).exists())
+
+    
+    def test_user_can_delete_own_entry(self):
+        '''Test that a user can delete their own topic.'''
+
+        self.client.force_login(self.user1)
+
+        url = reverse(
+            'learning_logs:delete_entry',
+            args=[self.entry.id]
+        )
+
+        response = self.client.post(url)
+
+        self.assertRedirects(response, reverse('learning_logs:topic', args=[self.topic.id]))
+        self.assertFalse(Entry.objects.filter(id=self.entry.id).exists())
+
+    def test_user_cannot_delete_other_users_entry(self):
+        '''Test that a user can't delete another user's entry.'''
+
+        self.client.force_login(self.user2)
+
+        url = reverse(
+            'learning_logs:delete_entry',
+            args=[self.entry.id]
+        )
+
+        response = self.client.post(url)
+
+        self.assertEqual(response.status_code, 404)
+        self.assertTrue(Entry.objects.filter(id=self.entry.id).exists())
