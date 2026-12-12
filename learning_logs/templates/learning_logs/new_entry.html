@@ -11,12 +11,12 @@
     <a href="{% url 'learning_logs:topic' topic.id %}">Topic: {{ topic }}</a>
 </h5>
 <div class="card p-3 mb-3">
-    <form action="{% url 'learning_logs:new_entry' topic.id %}" method="post">
+    <form id="new_entry_form" action="{% url 'learning_logs:new_entry' topic.id %}" method="post">
         {% csrf_token %}
         {% bootstrap_form form %}
     </form>
     <button type="submit" class="btn btn-outline-secondary btn-sm"
-        form="entry_form"
+        form="new_entry_form"
         aria-label="Add entry"
         title="Add entry">
         &plus; Add entry

@@ -8,12 +8,12 @@
 {% block content %}
 
 <div class="card p-3 mb-3">
-    <form action="{% url 'learning_logs:new_topic' %}" method="post">
+    <form id="new_topic_form" action="{% url 'learning_logs:new_topic' %}" method="post">
         {% csrf_token %}
         {% bootstrap_form form %}
     </form>
     <button type="submit" class="btn btn-outline-secondary btn-sm"
-        form="entry_form"
+        form="new_topic_form"
         aria-label="Add topic"
         title="Add topic">
         &plus; Add topic

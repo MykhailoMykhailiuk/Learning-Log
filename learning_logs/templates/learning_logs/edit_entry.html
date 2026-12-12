@@ -12,7 +12,7 @@
 </h5>
 
 <div class="card p-3 mb-3">
-    <form action="{% url 'learning_logs:edit_entry' entry.id %}" method="post">
+    <form id="entry_form" action="{% url 'learning_logs:edit_entry' entry.id %}" method="post">
         {% csrf_token %}
         {% bootstrap_form form %}
     </form>
