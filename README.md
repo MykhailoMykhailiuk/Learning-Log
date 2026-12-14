@@ -2,6 +2,14 @@
 
 Learning Log is a Django web application for recording what you learn. Users can create an account, organize their notes into topics, and add, edit, or delete entries for those topics. Entries and topics belong to the account that created them.
 
+<img width="1511" height="515" alt="New_topic" src="https://github.com/user-attachments/assets/0d294c38-57ee-4a5c-9847-aaa6099185f3" />
+<img width="1512" height="511" alt="Topic" src="https://github.com/user-attachments/assets/7a298a6d-ca6d-4f8f-80b7-d386bc07d2b0" />
+<img width="1512" height="593" alt="Edit_entry" src="https://github.com/user-attachments/assets/21bef79b-b657-42c8-9b0e-9851d95ee20f" />
+
+
+
+
+
 ## Features
 
 - User registration, login, and logout
