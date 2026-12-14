@@ -121,7 +121,7 @@ class ViewTests(TestCase):
         self.assertTrue(Topic.objects.filter(text='Python', owner=self.user1).exists())
 
     def test_user_cannot_access_another_users_topic(self):
-        '''Test that a user can't get access to the other users topics.'''
+        '''Test that a user cannot get access to the other users topics.'''
 
         self.client.force_login(self.user2)
 
@@ -135,7 +135,7 @@ class ViewTests(TestCase):
         self.assertEqual(response.status_code, 404)
 
     def test_user_can_access_own_topic(self):
-        '''Test that a user can't get access to the other users topics.'''
+        '''Test that a user can access their own topics.'''
 
         self.client.force_login(self.user1)
 
@@ -162,6 +162,7 @@ class ViewTests(TestCase):
 
         self.assertRedirects(response, reverse('learning_logs:topics'))
         self.assertFalse(Topic.objects.filter(id=self.topic.id).exists())
+        self.assertFalse(Entry.objects.filter(topic=self.topic).exists())
 
     def test_user_cannot_delete_other_users_topic(self):
         '''Test that a user can't delete another user's topic.'''
@@ -199,7 +200,7 @@ class ViewTests(TestCase):
 
     
     def test_user_can_delete_own_entry(self):
-        '''Test that a user can delete their own topic.'''
+        '''Test that a user can delete their own entry.'''
 
         self.client.force_login(self.user1)
 
@@ -227,3 +228,41 @@ class ViewTests(TestCase):
 
         self.assertEqual(response.status_code, 404)
         self.assertTrue(Entry.objects.filter(id=self.entry.id).exists())
+
+    def test_user_can_edit_own_entry(self):
+        '''Test that user can edit his own entry.'''
+
+        self.client.force_login(self.user1)
+
+        url = reverse(
+            'learning_logs:edit_entry',
+            args=[self.entry.id]
+        )
+
+        new_text = 'Updated Django entry'
+        response = self.client.post(url, {'text': new_text})
+
+        self.assertRedirects(response, reverse(
+            'learning_logs:topic',
+            args=[self.topic.id]
+        ))
+
+        updated_entry = Entry.objects.get(id=self.entry.id)
+        self.assertEqual(updated_entry.text, new_text)
+
+    def test_user_cannot_edit_others_user_entry(self):
+        '''Test that user cannot edit others users entry.'''
+
+        self.client.force_login(self.user2)
+
+        url = reverse(
+            'learning_logs:edit_entry',
+            args=[self.entry.id]
+        )
+
+        new_text = 'Updated Django entry'
+        response = self.client.post(url, {'text': new_text})
+
+        entry = Entry.objects.get(id=self.entry.id)
+        self.assertEqual(response.status_code, 404)
+        self.assertEqual(entry.text, self.entry.text)
