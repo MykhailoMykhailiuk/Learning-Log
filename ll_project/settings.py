@@ -126,6 +126,7 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 
 # Email
@@ -142,3 +143,16 @@ LOGIN_REDIRECT_URL = 'learning_logs:index'
 LOGOUT_REDIRECT_URL = 'learning_logs:index'
 LOGIN_URL = 'accounts:login'
 
+#  PRODUCTION SECURE SETTINGS
+
+# Redirects HTTP to HTTPS
+SECURE_SSL_REDIRECT = env.bool('SECURE_SSL_REDIRECT', default=False)
+
+# Transmits the session cookie only via HTTPS
+SESSION_COOKIE_SECURE = env.bool('SESSION_COOKIE_SECURE', default=False)
+
+# Transmits the SCRF cookie only via HTTPS
+SCRF_COOKIE_SECURE = env.bool('SCRF_COOKIE_SECURE', default=False)
+
+# Tells the browser that the site should only be accessed via HTTPS for a specified period
+SECURE_HSTS_SECONDS = env.int('SECURE_HSTS_SECONDS', default=0)
